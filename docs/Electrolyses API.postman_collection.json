@@ -39,25 +39,7 @@
           "response": []
         },
         {
-          "name": "2. Лента без id (первая карточка)",
-          "request": {
-            "method": "GET",
-            "header": [],
-            "url": {
-              "raw": "{{baseUrl}}/electrolyses/feed",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "electrolyses",
-                "feed"
-              ]
-            }
-          },
-          "response": []
-        },
-        {
-          "name": "2. Лента по id (следующая)",
+          "name": "2. Лента по id",
           "request": {
             "method": "GET",
             "header": [],
