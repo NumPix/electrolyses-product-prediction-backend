@@ -15,7 +15,7 @@ export class ElectrolysesSerializer {
   toCard(
     electrolyteSolution: ElectrolyteSolution,
     likes: number,
-    currentUserId: number,
+    currentUserId: number | null,
   ): ElectrolyteSolutionCardDto {
     return {
       id: electrolyteSolution.id,

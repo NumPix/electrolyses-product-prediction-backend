@@ -13,7 +13,6 @@ import {
   ElectrolyteSolutionStatus,
 } from '../entities/electrolyte-solution.entity';
 import { ElectrolyteSolutionLike } from '../entities/electrolyte-solution-like.entity';
-import { getCurrentUser } from '../users/current-user';
 import { MinioService } from '../minio/minio.service';
 import { CreateElectrolyteSolutionDto } from './dto/create-electrolyte-solution.dto';
 import { ElectrolyteSolutionFiltersDto } from './dto/electrolyte-solution-filters.dto';
@@ -50,8 +49,8 @@ export class ElectrolysesService {
 
   async getPublishedElectrolyses(
     filters: ElectrolyteSolutionFiltersDto,
+    currentUserId: number | null,
   ): Promise<ElectrolyteSolutionCardDto[]> {
-    const currentUser = getCurrentUser();
     let min = filters.minAnodeCathodeMassRatio;
     let max = filters.maxAnodeCathodeMassRatio;
 
@@ -81,7 +80,7 @@ export class ElectrolysesService {
       this.serializer.toCard(
         electrolyteSolution,
         electrolyteSolution.likes.length,
-        currentUser.id,
+        currentUserId,
       ),
     );
   }
@@ -89,8 +88,8 @@ export class ElectrolysesService {
   async getElectrolyteSolutionFeed(
     id: number | undefined,
     next: boolean,
+    currentUserId: number | null,
   ): Promise<ElectrolyteSolutionFeedDto> {
-    const currentUser = getCurrentUser();
     const electrolyteSolution = await this.findFeedElectrolyteSolution(id, next);
 
     if (!electrolyteSolution) {
@@ -101,26 +100,25 @@ export class ElectrolysesService {
 
     const [likes, likedByCurrentUser] = await Promise.all([
       this.likes.countBy({ compoundId: electrolyteSolution.id }),
-      this.likes.existsBy({
+      currentUserId === null ? Promise.resolve(false) : this.likes.existsBy({
         compoundId: electrolyteSolution.id,
-        userId: currentUser.id,
+        userId: currentUserId,
       }),
     ]);
 
     return this.serializer.toFeed(electrolyteSolution, likes, likedByCurrentUser);
   }
 
-  async getDraft(): Promise<ElectrolyteSolutionDto> {
-    const currentUser = getCurrentUser();
+  async getDraft(currentUserId: number): Promise<ElectrolyteSolutionDto> {
 
-    return this.serializer.toDetails(await this.findDraft(currentUser.id));
+    return this.serializer.toDetails(await this.findDraft(currentUserId));
   }
 
   async createDraft(
     dto: CreateElectrolyteSolutionDto,
     files: ElectrolyteSolutionMediaFiles | undefined,
+    currentUserId: number,
   ): Promise<ElectrolyteSolutionDto> {
-    const currentUser = getCurrentUser();
     const image = files?.image?.[0];
     const video = files?.video?.[0];
 
@@ -142,7 +140,7 @@ export class ElectrolysesService {
     }
 
     const hasDraft = await this.electrolyses.existsBy({
-      creatorId: currentUser.id,
+      creatorId: currentUserId,
       status: ElectrolyteSolutionStatus.Draft,
     });
     if (hasDraft) {
@@ -166,7 +164,7 @@ export class ElectrolysesService {
           anodeCathodeMassRatio: null,
           concentrationPercent: null,
           formedAt: null,
-          creatorId: currentUser.id,
+          creatorId: currentUserId,
         }),
       );
 
@@ -182,9 +180,8 @@ export class ElectrolysesService {
     }
   }
 
-  async publishDraft(dto: PublishElectrolyteSolutionDto): Promise<ElectrolyteSolutionDto> {
-    const currentUser = getCurrentUser();
-    const draft = await this.findDraft(currentUser.id);
+  async publishDraft(dto: PublishElectrolyteSolutionDto, currentUserId: number): Promise<ElectrolyteSolutionDto> {
+    const draft = await this.findDraft(currentUserId);
 
     draft.shortDescription = dto.shortDescription;
     draft.anodeCathodeMassRatio = dto.anodeCathodeMassRatio;
@@ -195,9 +192,8 @@ export class ElectrolysesService {
     return this.serializer.toDetails(await this.electrolyses.save(draft));
   }
 
-  async deleteElectrolyteSolution(id: number): Promise<void> {
-    const currentUser = getCurrentUser();
-    const electrolyteSolution = await this.findOwnElectrolyteSolution(id, currentUser.id);
+  async deleteElectrolyteSolution(id: number, currentUserId: number): Promise<void> {
+    const electrolyteSolution = await this.findOwnElectrolyteSolution(id, currentUserId);
 
     await this.electrolyses.update(electrolyteSolution.id, {
       status: ElectrolyteSolutionStatus.Deleted,
@@ -207,8 +203,8 @@ export class ElectrolysesService {
   async likeElectrolyteSolution(
     id: number,
     dto: LikeElectrolyteSolutionDto,
+    currentUserId: number,
   ): Promise<ElectrolyteSolutionLikesDto> {
-    const currentUser = getCurrentUser();
     const isPublished = await this.electrolyses.existsBy({
       id,
       status: ElectrolyteSolutionStatus.Published,
@@ -218,7 +214,7 @@ export class ElectrolysesService {
       throw new NotFoundException(`Раствор с id ${id} не найден`);
     }
 
-    const like = { compoundId: id, userId: currentUser.id };
+    const like = { compoundId: id, userId: currentUserId };
 
     if (dto.like === 1) {
       if (!(await this.likes.existsBy(like))) {

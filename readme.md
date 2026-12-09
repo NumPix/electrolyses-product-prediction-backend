@@ -1,23 +1,23 @@
 # Репозиторий backend по курсу "Разработка интернет-приложений"
 
-Ветка `REST_API` — лабораторная работа 3: веб-сервис (REST API) для SPA. Код проекта находится в папке `electrolyses`.
+Ветка `SPA_backend` — лабораторная работа 4: завершение бэкенда для SPA. Код проекта находится в папке `electrolyses`.
 
-Стек: NestJS, TypeORM, PostgreSQL, Silo(MinIO).
+Стек: NestJS, TypeORM, PostgreSQL, Silo(MinIO), Redis, Swagger.
 
 ## Запуск
 
-1. Запустить PostgreSQL (`docker compose up -d` в папке `electrolyses`) и Silo(MinIO).
-2. В папке `electrolyses` создать файл `.env` по образцу `.env.example`: параметры PostgreSQL (`DB_*`) — те же, что `POSTGRES_*` в `env/database.env`, параметры MinIO (`MINIO_*`) — те, что заданы при установке MinIO.
+1. Запустить PostgreSQL и Redis (`docker compose up -d` в папке `electrolyses`) и Silo(MinIO).
+2. В папке `electrolyses` создать файл `.env` по образцу `.env.example`: параметры PostgreSQL (`DB_*`) — те же, что `POSTGRES_*` в `env/database.env`, параметры MinIO (`MINIO_*`) — те, что заданы при установке MinIO. Указать `REDIS_URL` и случайную секретную строку `SESSION_SECRET` (например, `node -e "console.log(require('node:crypto').randomBytes(32).toString('hex'))"`).
 3. Установить зависимости: `npm install`.
 4. Создать таблицы и заполнить их тестовыми данными: `npm run migrate`, затем `npm run seed`.
-5. Запустить веб-сервис: `npm run start:dev`. Адрес: `http://localhost:3000/api`.
+5. Запустить веб-сервис: `npm run start:dev`. Адрес: `http://localhost:3000/api`. Swagger: `http://localhost:3000/swagger`.
 
 Коллекция запросов для Postman/Insomnia: `electrolyses/postman/electrolyses-api.postman_collection.json`.
 
 ## Общие правила
 
 - Адрес каждого метода начинается с `/api`.
-- До авторизации (лабораторная 4) текущий пользователь зафиксирован константой: функция-singleton `getCurrentUser()` из `src/users/current-user.ts` возвращает пользователя с `id = 1`. Он создатель новых растворов и автор лайков.
+- Текущий пользователь определяется по сессии из Redis и cookie `connect.sid`. Для гостя доступны список и лента (признаки `createdByCurrentUser` и `likedByCurrentUser` равны 0), регистрация и аутентификация. Для остальных операций нужна действующая сессия; без неё ответ 401. Создатель и автор лайков определяются из сессии.
 - Статусы раствора: `draft` (черновик), `published` (опубликован), `deleted` (удалён). У создателя два метода смены статуса: публикация (`draft` → `published`) и удаление (`draft`/`published` → `deleted`). Вернуть раствор в черновик нельзя, удалённый раствор изменить нельзя.
 - Системные поля (`id`, `status`, `creatorId`, `createdAt`, `formedAt`) вычисляются на бэкенде. Передавать их с клиента запрещено: запрос с полями, которых нет в описании метода, отклоняется с кодом 400.
 - Растворы в статусе `deleted` клиенту не передаются.
@@ -202,8 +202,8 @@
 | Метод | URL | Назначение |
 |---|---|---|
 | POST | `/api/users/registration` | Регистрация |
-| POST | `/api/users/authentication` | Аутентификация (заглушка до лабораторной 4) |
-| POST | `/api/users/deauthorization` | Деавторизация (заглушка до лабораторной 4) |
+| POST | `/api/users/authentication` | Аутентификация |
+| POST | `/api/users/deauthorization` | Деавторизация |
 
 #### POST `/api/users/registration`
 
@@ -226,13 +226,20 @@
 
 Ошибки: `400` — поле не заполнено или неверной длины; `409` — имя уже занято.
 
-#### POST `/api/users/authentication`, `/api/users/deauthorization`
+#### POST `/api/users/authentication`
 
-Заглушки до лабораторной 4: тело запроса не нужно. Ответ `200`:
+Тело запроса — JSON с `displayName` и `password`. Ответ `200` содержит `id` и `displayName`, в `Set-Cookie` передаётся `connect.sid`. Сессия с `userId` сохраняется в Redis на 24 часа. При неверных данных — `401`.
+
+#### POST `/api/users/deauthorization`
+
+Тело запроса не нужно. Сессия удаляется из Redis, cookie очищается. Ответ `200`:
 
 ```json
-{ "message": "Заглушка: аутентификация появится в лабораторной работе 4" }
+{ "message": "Выход выполнен" }
 ```
+
+Для проверки в Postman можно использовать cookie из браузера: заголовок `Cookie: connect.sid=<значение из Application>`. В Swagger после аутентификации браузер сам отправляет cookie. Проверка Redis: `docker compose exec redis redis-cli`, затем `SCAN 0 MATCH sess:*` и `GET sess:<идентификатор>`.
+
 
 ## Таблицы базы данных
 
@@ -244,7 +251,7 @@
 |---|---|---|---|
 | `id` | integer, PK | нет | Идентификатор пользователя |
 | `display_name` | varchar(100) | нет | Имя пользователя |
-| `password` | varchar(128) | нет | Пароль, по умолчанию `password` |
+| `password` | varchar(128) | нет | Хеш пароля для новых пользователей; прежние тестовые записи сохраняются |
 
 ### `electrolyte_solutions` — растворы электролитов (услуги)
 
@@ -280,6 +287,6 @@
 |---|---|
 | `entities/` | Модели TypeORM для трёх таблиц |
 | `electrolyses/` | Домен растворов: контроллер, сервис с бизнес-логикой, сериализатор, DTO |
-| `users/` | Домен пользователей и функция-singleton текущего пользователя |
+| `users/` | Домен пользователей, получение текущего пользователя из сессии и проверка доступа |
 | `minio/minio.service.ts` | Загрузка файлов в Silo(MinIO) и ссылки на них |
-| `main.ts` | Префикс `/api` и проверка входных данных (`ValidationPipe`) |
+| `main.ts` | Префикс `/api`, валидация, сессии Redis и Swagger |

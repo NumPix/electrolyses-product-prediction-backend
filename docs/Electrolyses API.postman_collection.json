@@ -268,10 +268,15 @@
           "response": []
         },
         {
-          "name": "9. Аутентификация (заглушка)",
+          "name": "9. Аутентификация",
           "request": {
             "method": "POST",
-            "header": [],
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
             "url": {
               "raw": "{{baseUrl}}/users/authentication",
               "host": [
@@ -281,12 +286,21 @@
                 "users",
                 "authentication"
               ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"displayName\": \"Лабораторный пользователь\",\n  \"password\": \"password\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
             }
           },
           "response": []
         },
         {
-          "name": "10. Деавторизация (заглушка)",
+          "name": "10. Деавторизация",
           "request": {
             "method": "POST",
             "header": [],

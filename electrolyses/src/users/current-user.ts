@@ -1,15 +1,27 @@
-const CURRENT_USER_ID = 1;
+import { CanActivate, ExecutionContext, Injectable, UnauthorizedException, createParamDecorator } from '@nestjs/common';
+import type { Request } from 'express';
+import 'express-session';
 
-export interface CurrentUser {
-  readonly id: number;
+declare module 'express-session' {
+  interface SessionData {
+    userId?: number;
+  }
 }
 
-let currentUser: CurrentUser | null = null;
+export const CurrentUserId = createParamDecorator(
+  (_data: unknown, context: ExecutionContext): number | null => {
+    const request = context.switchToHttp().getRequest<Request>();
+    return request.session?.userId ?? null;
+  },
+);
 
-export function getCurrentUser(): CurrentUser {
-  if (currentUser === null) {
-    currentUser = Object.freeze({ id: CURRENT_USER_ID });
+@Injectable()
+export class SessionGuard implements CanActivate {
+  canActivate(context: ExecutionContext): boolean {
+    const request = context.switchToHttp().getRequest<Request>();
+    if (request.session?.userId == null) {
+      throw new UnauthorizedException('Необходима аутентификация');
+    }
+    return true;
   }
-
-  return currentUser;
 }

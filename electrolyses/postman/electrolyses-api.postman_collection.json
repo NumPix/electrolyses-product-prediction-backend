@@ -15,8 +15,12 @@
             "header": [],
             "url": {
               "raw": "{{baseUrl}}/electrolyses?minAnodeCathodeMassRatio=5&maxAnodeCathodeMassRatio=10",
-              "host": ["{{baseUrl}}"],
-              "path": ["electrolyses"],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "electrolyses"
+              ],
               "query": [
                 {
                   "key": "minAnodeCathodeMassRatio",
@@ -40,8 +44,13 @@
             "header": [],
             "url": {
               "raw": "{{baseUrl}}/electrolyses/feed",
-              "host": ["{{baseUrl}}"],
-              "path": ["electrolyses", "feed"]
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "electrolyses",
+                "feed"
+              ]
             }
           },
           "response": []
@@ -53,8 +62,14 @@
             "header": [],
             "url": {
               "raw": "{{baseUrl}}/electrolyses/feed/{{compoundId}}?next=true",
-              "host": ["{{baseUrl}}"],
-              "path": ["electrolyses", "feed", "{{compoundId}}"],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "electrolyses",
+                "feed",
+                "{{compoundId}}"
+              ],
               "query": [
                 {
                   "key": "next",
@@ -85,8 +100,13 @@
             "header": [],
             "url": {
               "raw": "{{baseUrl}}/electrolyses/draft",
-              "host": ["{{baseUrl}}"],
-              "path": ["electrolyses", "draft"]
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "electrolyses",
+                "draft"
+              ]
             }
           },
           "response": []
@@ -129,8 +149,13 @@
             },
             "url": {
               "raw": "{{baseUrl}}/electrolyses/draft",
-              "host": ["{{baseUrl}}"],
-              "path": ["electrolyses", "draft"]
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "electrolyses",
+                "draft"
+              ]
             }
           },
           "response": []
@@ -169,8 +194,13 @@
             },
             "url": {
               "raw": "{{baseUrl}}/electrolyses/draft",
-              "host": ["{{baseUrl}}"],
-              "path": ["electrolyses", "draft"]
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "electrolyses",
+                "draft"
+              ]
             }
           },
           "response": []
@@ -196,8 +226,14 @@
             },
             "url": {
               "raw": "{{baseUrl}}/electrolyses/{{compoundId}}/like",
-              "host": ["{{baseUrl}}"],
-              "path": ["electrolyses", "{{compoundId}}", "like"]
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "electrolyses",
+                "{{compoundId}}",
+                "like"
+              ]
             }
           },
           "response": []
@@ -209,8 +245,13 @@
             "header": [],
             "url": {
               "raw": "{{baseUrl}}/electrolyses/{{compoundId}}",
-              "host": ["{{baseUrl}}"],
-              "path": ["electrolyses", "{{compoundId}}"]
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "electrolyses",
+                "{{compoundId}}"
+              ]
             }
           },
           "response": []
@@ -241,34 +282,63 @@
             },
             "url": {
               "raw": "{{baseUrl}}/users/registration",
-              "host": ["{{baseUrl}}"],
-              "path": ["users", "registration"]
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "users",
+                "registration"
+              ]
             }
           },
           "response": []
         },
         {
-          "name": "9. Аутентификация (заглушка)",
+          "name": "9. Аутентификация",
           "request": {
             "method": "POST",
-            "header": [],
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
             "url": {
               "raw": "{{baseUrl}}/users/authentication",
-              "host": ["{{baseUrl}}"],
-              "path": ["users", "authentication"]
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "users",
+                "authentication"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"displayName\": \"Лабораторный пользователь\",\n  \"password\": \"password\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
             }
           },
           "response": []
         },
         {
-          "name": "10. Деавторизация (заглушка)",
+          "name": "10. Деавторизация",
           "request": {
             "method": "POST",
             "header": [],
             "url": {
               "raw": "{{baseUrl}}/users/deauthorization",
-              "host": ["{{baseUrl}}"],
-              "path": ["users", "deauthorization"]
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "users",
+                "deauthorization"
+              ]
             }
           },
           "response": []

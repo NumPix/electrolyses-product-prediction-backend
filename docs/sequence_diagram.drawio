@@ -1,0 +1,230 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net" version="26.0.0" type="device">
+  <diagram id="sequence-electrolyses" name="Диаграмма последовательности">
+    <mxGraphModel dx="1200" dy="880" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1200" pageHeight="880" math="0" shadow="0" background="#ffffff">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="frame" value="" style="html=1;whiteSpace=wrap;rounded=0;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontFamily=Arial;strokeWidth=1;fontSize=16;fontStyle=0;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="9" y="9" width="1182" height="862" />
+        </mxCell>
+        <mxCell id="frame-title" value="sd Диаграмма последовательности" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;fontColor=#000000;fontFamily=Arial;fontSize=15;fontStyle=0;align=left;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="13" y="10" width="285" height="23" />
+        </mxCell>
+        <mxCell id="tab-bottom" value="" style="edgeStyle=none;html=1;rounded=0;strokeColor=#000000;strokeWidth=1;startArrow=none;endArrow=none;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="9" y="38" as="sourcePoint" />
+            <mxPoint x="288" y="38" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="tab-diag" value="" style="edgeStyle=none;html=1;rounded=0;strokeColor=#000000;strokeWidth=1;startArrow=none;endArrow=none;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="288" y="38" as="sourcePoint" />
+            <mxPoint x="300" y="26" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="tab-right" value="" style="edgeStyle=none;html=1;rounded=0;strokeColor=#000000;strokeWidth=1;startArrow=none;endArrow=none;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="300" y="26" as="sourcePoint" />
+            <mxPoint x="300" y="9" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="web" value=": Веб-приложение" style="html=1;whiteSpace=wrap;rounded=0;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontFamily=Arial;strokeWidth=1;fontSize=16;fontStyle=1;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="14.0" y="49" width="232" height="45" />
+        </mxCell>
+        <mxCell id="users" value=": Домен Пользователь" style="html=1;whiteSpace=wrap;rounded=0;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontFamily=Arial;strokeWidth=1;fontSize=16;fontStyle=1;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="493.0" y="49" width="254" height="45" />
+        </mxCell>
+        <mxCell id="electrolyses" value=": Домен electrolyses" style="html=1;whiteSpace=wrap;rounded=0;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontFamily=Arial;strokeWidth=1;fontSize=16;fontStyle=1;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="939.0" y="49" width="242" height="45" />
+        </mxCell>
+        <mxCell id="web-lifeline" value="" style="edgeStyle=none;html=1;rounded=0;strokeColor=#000000;strokeWidth=1;startArrow=none;endArrow=none;dashed=1;dashPattern=4 3;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="130" y="94" as="sourcePoint" />
+            <mxPoint x="130" y="822" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="users-lifeline" value="" style="edgeStyle=none;html=1;rounded=0;strokeColor=#000000;strokeWidth=1;startArrow=none;endArrow=none;dashed=1;dashPattern=4 3;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="620" y="94" as="sourcePoint" />
+            <mxPoint x="620" y="822" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="electrolyses-lifeline" value="" style="edgeStyle=none;html=1;rounded=0;strokeColor=#000000;strokeWidth=1;startArrow=none;endArrow=none;dashed=1;dashPattern=4 3;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1060" y="94" as="sourcePoint" />
+            <mxPoint x="1060" y="822" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="activation-0" value="" style="html=1;whiteSpace=wrap;rounded=0;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontFamily=Arial;strokeWidth=1;fontSize=16;fontStyle=0;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="612" y="124" width="16" height="34" />
+        </mxCell>
+        <mxCell id="call-0" value="" style="edgeStyle=none;html=1;rounded=0;strokeColor=#000000;strokeWidth=1;startArrow=none;endArrow=block;endFill=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="130" y="124" as="sourcePoint" />
+            <mxPoint x="612" y="124" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="return-0" value="" style="edgeStyle=none;html=1;rounded=0;strokeColor=#000000;strokeWidth=1;startArrow=none;endArrow=open;endFill=0;dashed=1;dashPattern=4 3;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="612" y="156" as="sourcePoint" />
+            <mxPoint x="130" y="156" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="call-label-0" value="1 : POST Login(displayName, password)" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;fontColor=#000000;fontFamily=Arial;fontSize=15;fontStyle=0;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="138" y="101" width="466" height="22" />
+        </mxCell>
+        <mxCell id="return-label-0" value="2 : 200 JSON пользователя(id, displayName), Set-Cookie" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;fontColor=#000000;fontFamily=Arial;fontSize=15;fontStyle=0;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="138" y="157" width="466" height="19" />
+        </mxCell>
+        <mxCell id="activation-1" value="" style="html=1;whiteSpace=wrap;rounded=0;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontFamily=Arial;strokeWidth=1;fontSize=16;fontStyle=0;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1052" y="203" width="16" height="34" />
+        </mxCell>
+        <mxCell id="call-1" value="" style="edgeStyle=none;html=1;rounded=0;strokeColor=#000000;strokeWidth=1;startArrow=none;endArrow=block;endFill=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="130" y="203" as="sourcePoint" />
+            <mxPoint x="1052" y="203" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="return-1" value="" style="edgeStyle=none;html=1;rounded=0;strokeColor=#000000;strokeWidth=1;startArrow=none;endArrow=open;endFill=0;dashed=1;dashPattern=4 3;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1052" y="235" as="sourcePoint" />
+            <mxPoint x="130" y="235" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="call-label-1" value="3 : GET Electrolyses()" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;fontColor=#000000;fontFamily=Arial;fontSize=15;fontStyle=0;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="138" y="180" width="906" height="22" />
+        </mxCell>
+        <mxCell id="return-label-1" value="4 : 200 JSON список растворов(id, compoundName, imageUrl, anodeCathodeMassRatio,&lt;br&gt;concentrationPercent, likes, createdByCurrentUser)" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;fontColor=#000000;fontFamily=Arial;fontSize=15;fontStyle=0;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="138" y="236" width="906" height="38" />
+        </mxCell>
+        <mxCell id="activation-2" value="" style="html=1;whiteSpace=wrap;rounded=0;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontFamily=Arial;strokeWidth=1;fontSize=16;fontStyle=0;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1052" y="296" width="16" height="34" />
+        </mxCell>
+        <mxCell id="call-2" value="" style="edgeStyle=none;html=1;rounded=0;strokeColor=#000000;strokeWidth=1;startArrow=none;endArrow=block;endFill=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="130" y="296" as="sourcePoint" />
+            <mxPoint x="1052" y="296" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="return-2" value="" style="edgeStyle=none;html=1;rounded=0;strokeColor=#000000;strokeWidth=1;startArrow=none;endArrow=open;endFill=0;dashed=1;dashPattern=4 3;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1052" y="328" as="sourcePoint" />
+            <mxPoint x="130" y="328" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="call-label-2" value="5 : POST AddDraft(compoundName, files)" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;fontColor=#000000;fontFamily=Arial;fontSize=15;fontStyle=0;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="138" y="273" width="906" height="22" />
+        </mxCell>
+        <mxCell id="return-label-2" value="6 : 201" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;fontColor=#000000;fontFamily=Arial;fontSize=15;fontStyle=0;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="138" y="329" width="906" height="19" />
+        </mxCell>
+        <mxCell id="activation-3" value="" style="html=1;whiteSpace=wrap;rounded=0;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontFamily=Arial;strokeWidth=1;fontSize=16;fontStyle=0;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1052" y="375" width="16" height="34" />
+        </mxCell>
+        <mxCell id="call-3" value="" style="edgeStyle=none;html=1;rounded=0;strokeColor=#000000;strokeWidth=1;startArrow=none;endArrow=block;endFill=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="130" y="375" as="sourcePoint" />
+            <mxPoint x="1052" y="375" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="return-3" value="" style="edgeStyle=none;html=1;rounded=0;strokeColor=#000000;strokeWidth=1;startArrow=none;endArrow=open;endFill=0;dashed=1;dashPattern=4 3;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1052" y="407" as="sourcePoint" />
+            <mxPoint x="130" y="407" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="call-label-3" value="7 : GET Draft()" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;fontColor=#000000;fontFamily=Arial;fontSize=15;fontStyle=0;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="138" y="352" width="906" height="22" />
+        </mxCell>
+        <mxCell id="return-label-3" value="8 : 200 JSON черновика(id, compoundName, status, imageUrl, videoUrl)" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;fontColor=#000000;fontFamily=Arial;fontSize=15;fontStyle=0;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="138" y="408" width="906" height="19" />
+        </mxCell>
+        <mxCell id="activation-4" value="" style="html=1;whiteSpace=wrap;rounded=0;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontFamily=Arial;strokeWidth=1;fontSize=16;fontStyle=0;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1052" y="454" width="16" height="34" />
+        </mxCell>
+        <mxCell id="call-4" value="" style="edgeStyle=none;html=1;rounded=0;strokeColor=#000000;strokeWidth=1;startArrow=none;endArrow=block;endFill=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="130" y="454" as="sourcePoint" />
+            <mxPoint x="1052" y="454" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="return-4" value="" style="edgeStyle=none;html=1;rounded=0;strokeColor=#000000;strokeWidth=1;startArrow=none;endArrow=open;endFill=0;dashed=1;dashPattern=4 3;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1052" y="486" as="sourcePoint" />
+            <mxPoint x="130" y="486" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="call-label-4" value="9 : PUT PublishDraft(shortDescription, anodeCathodeMassRatio, concentrationPercent)" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;fontColor=#000000;fontFamily=Arial;fontSize=15;fontStyle=0;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="138" y="431" width="906" height="22" />
+        </mxCell>
+        <mxCell id="return-label-4" value="10 : 200" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;fontColor=#000000;fontFamily=Arial;fontSize=15;fontStyle=0;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="138" y="487" width="906" height="19" />
+        </mxCell>
+        <mxCell id="activation-5" value="" style="html=1;whiteSpace=wrap;rounded=0;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontFamily=Arial;strokeWidth=1;fontSize=16;fontStyle=0;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1052" y="533" width="16" height="34" />
+        </mxCell>
+        <mxCell id="call-5" value="" style="edgeStyle=none;html=1;rounded=0;strokeColor=#000000;strokeWidth=1;startArrow=none;endArrow=block;endFill=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="130" y="533" as="sourcePoint" />
+            <mxPoint x="1052" y="533" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="return-5" value="" style="edgeStyle=none;html=1;rounded=0;strokeColor=#000000;strokeWidth=1;startArrow=none;endArrow=open;endFill=0;dashed=1;dashPattern=4 3;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1052" y="565" as="sourcePoint" />
+            <mxPoint x="130" y="565" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="call-label-5" value="11 : GET Feed(без id)" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;fontColor=#000000;fontFamily=Arial;fontSize=15;fontStyle=0;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="138" y="510" width="906" height="22" />
+        </mxCell>
+        <mxCell id="return-label-5" value="12 : 200 JSON раствор ленты(id, compoundName, shortDescription, imageUrl, videoUrl,&lt;br&gt;anodeCathodeMassRatio, concentrationPercent, likes, likedByCurrentUser)" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;fontColor=#000000;fontFamily=Arial;fontSize=15;fontStyle=0;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="138" y="566" width="906" height="38" />
+        </mxCell>
+        <mxCell id="activation-6" value="" style="html=1;whiteSpace=wrap;rounded=0;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontFamily=Arial;strokeWidth=1;fontSize=16;fontStyle=0;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1052" y="626" width="16" height="34" />
+        </mxCell>
+        <mxCell id="call-6" value="" style="edgeStyle=none;html=1;rounded=0;strokeColor=#000000;strokeWidth=1;startArrow=none;endArrow=block;endFill=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="130" y="626" as="sourcePoint" />
+            <mxPoint x="1052" y="626" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="return-6" value="" style="edgeStyle=none;html=1;rounded=0;strokeColor=#000000;strokeWidth=1;startArrow=none;endArrow=open;endFill=0;dashed=1;dashPattern=4 3;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1052" y="658" as="sourcePoint" />
+            <mxPoint x="130" y="658" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="call-label-6" value="13 : GET Feed(id, next=true)" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;fontColor=#000000;fontFamily=Arial;fontSize=15;fontStyle=0;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="138" y="603" width="906" height="22" />
+        </mxCell>
+        <mxCell id="return-label-6" value="14 : 200 JSON следующий раствор(id, compoundName, shortDescription, imageUrl, videoUrl,&lt;br&gt;anodeCathodeMassRatio, concentrationPercent, likes, likedByCurrentUser)" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;fontColor=#000000;fontFamily=Arial;fontSize=15;fontStyle=0;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="138" y="659" width="906" height="38" />
+        </mxCell>
+        <mxCell id="activation-7" value="" style="html=1;whiteSpace=wrap;rounded=0;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontFamily=Arial;strokeWidth=1;fontSize=16;fontStyle=0;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1052" y="719" width="16" height="34" />
+        </mxCell>
+        <mxCell id="call-7" value="" style="edgeStyle=none;html=1;rounded=0;strokeColor=#000000;strokeWidth=1;startArrow=none;endArrow=block;endFill=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="130" y="719" as="sourcePoint" />
+            <mxPoint x="1052" y="719" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="return-7" value="" style="edgeStyle=none;html=1;rounded=0;strokeColor=#000000;strokeWidth=1;startArrow=none;endArrow=open;endFill=0;dashed=1;dashPattern=4 3;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1052" y="751" as="sourcePoint" />
+            <mxPoint x="130" y="751" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="call-label-7" value="15 : POST ToggleLike(id, like)" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;fontColor=#000000;fontFamily=Arial;fontSize=15;fontStyle=0;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="138" y="696" width="906" height="22" />
+        </mxCell>
+        <mxCell id="return-label-7" value="16 : 200 JSON лайк(id, likes, likedByCurrentUser)" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;fontColor=#000000;fontFamily=Arial;fontSize=15;fontStyle=0;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="138" y="752" width="906" height="19" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

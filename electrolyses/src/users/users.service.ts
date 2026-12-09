@@ -1,8 +1,9 @@
-import { ConflictException, Injectable } from '@nestjs/common';
+import { ConflictException, Injectable, UnauthorizedException } from '@nestjs/common';
+import { randomBytes, scryptSync, timingSafeEqual } from 'node:crypto';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 import { User } from '../entities/user.entity';
-import { UserDto, UserMessageDto } from './dto/user-response.dto';
+import { UserDto } from './dto/user-response.dto';
 import { RegisterUserDto } from './dto/register-user.dto';
 
 @Injectable()
@@ -22,18 +23,31 @@ export class UsersService {
     const user = await this.users.save(
       this.users.create({
         displayName: dto.displayName,
-        password: dto.password,
+        password: hashPassword(dto.password),
       }),
     );
 
     return { id: user.id, displayName: user.displayName };
   }
 
-  authenticate(): UserMessageDto {
-    return { message: 'Заглушка: аутентификация появится в лабораторной работе 4' };
+  async authenticate(dto: RegisterUserDto): Promise<UserDto> {
+    const user = await this.users.findOneBy({ displayName: dto.displayName });
+    if (!user || !verifyPassword(dto.password, user.password)) {
+      throw new UnauthorizedException('Неверное имя или пароль');
+    }
+    return { id: user.id, displayName: user.displayName };
   }
+}
 
-  deauthorize(): UserMessageDto {
-    return { message: 'Заглушка: деавторизация появится в лабораторной работе 4' };
+function hashPassword(password: string): string {
+  const salt = randomBytes(16).toString('hex');
+  return `scrypt:${salt}:${scryptSync(password, salt, 32).toString('hex')}`;
+}
+
+function verifyPassword(password: string, stored: string): boolean {
+  if (!/^scrypt:[0-9a-f]{32}:[0-9a-f]{64}$/.test(stored)) {
+    return stored === password;
   }
+  const [, salt, hash] = stored.split(':');
+  return timingSafeEqual(scryptSync(password, salt, 32), Buffer.from(hash, 'hex'));
 }
